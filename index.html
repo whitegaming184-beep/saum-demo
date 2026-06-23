@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saun | 3D Interactive Architectural Modeler</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Animated Grid / Ambient Glows -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="grid-overlay"></div>
+
+    <div id="app-container">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-text">saun</span>
+                <span class="logo-dot">.</span>
+            </div>
+            <div class="tagline">3D GLOSSY BIOPHILIC ARCHITECT</div>
+            <div class="header-status">
+                <span class="status-indicator active"></span>
+                <span class="status-text">Engine Online</span>
+            </div>
+        </header>
+
+        <!-- CONFIGURATION SCREEN -->
+        <main id="configurator-screen" class="screen active">
+            <div class="config-grid">
+                <!-- Sidebar progress tracker -->
+                <aside class="wizard-sidebar">
+                    <div class="sidebar-title">Configuration</div>
+                    <div class="phase-steps">
+                        <div class="phase-step active" data-phase="1">
+                            <div class="step-num">01</div>
+                            <div class="step-info">
+                                <span class="step-name">Scope & Geography</span>
+                                <span class="step-desc">Establish baseline size & site</span>
+                            </div>
+                        </div>
+                        <div class="phase-step" data-phase="2">
+                            <div class="step-num">02</div>
+                            <div class="step-info">
+                                <span class="step-name">Glass & Engineering</span>
+                                <span class="step-desc">Glazing and solar integration</span>
+                            </div>
+                        </div>
+                        <div class="phase-step" data-phase="3">
+                            <div class="step-num">03</div>
+                            <div class="step-info">
+                                <span class="step-name">Natural Biophilic</span>
+                                <span class="step-desc">Flora, water, and rock textures</span>
+                            </div>
+                        </div>
+                        <div class="phase-step" data-phase="4">
+                            <div class="step-num">04</div>
+                            <div class="step-info">
+                                <span class="step-name">Smart Atmosphere</span>
+                                <span class="step-desc">Climate, lights, and control hubs</span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Configuration Questionnaire -->
+                <section class="wizard-main">
+                    <div class="wizard-header">
+                        <h1 class="phase-heading">Phase 1: Environment & Scope</h1>
+                        <p class="phase-subheading">Setting the baseline geography, typology, and spatial footprint.</p>
+                    </div>
+
+                    <div class="questions-container">
+                        <!-- Questions will be dynamically populated/manipulated, but structured in HTML for robustness -->
+                        <!-- Phase 1 Questions -->
+                        <div class="phase-group active" id="phase-group-1">
+                            <!-- Question 1 -->
+                            <div class="question-card" id="q1">
+                                <div class="q-header">
+                                    <span class="q-num">01</span>
+                                    <h3 class="q-title">Structural Typology: What is the primary function of this build?</h3>
+                                </div>
+                                <div class="options-grid">
+                                    <button class="option-btn active" data-key="typology" data-value="Private Sanctuary">
+                                        <i class="fa-solid fa-house-chimney"></i>
+                                        <span class="option-name">Private Sanctuary</span>
+                                        <span class="option-desc">Luxurious, intimate residential estate</span>
+                                    </button>
+                                    <button class="option-btn" data-key="typology" data-value="Corporate Nexus">
+                                        <i class="fa-solid fa-building"></i>
+                                        <span class="option-name">Corporate Nexus</span>
+                                        <span class="option-desc">High-tech collaborative office environment</span>
+                                    </button>
+                                    <button class="option-btn" data-key="typology" data-value="Hospitality Pavilion">
+                                        <i class="fa-solid fa-umbrella-beach"></i>
+                                        <span class="option-name">Hospitality Pavilion</span>
+                                        <span class="option-desc">Recreational, wellness resort and club</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Question 2 -->
+                            <div class="question-card" id="q2">
+                                <div class="q-header">
+                                    <span class="q-num">02</span>
+                                    <h3 class="q-title">Geographic Canvas: Where will this structure be anchored?</h3>
+                                </div>
+                                <div class="options-grid">
+                                    <button class="option-btn active" data-key="geography" data-value="Urban Horizon">
+                                        <i class="fa-solid fa-city"></i>
+                                        <span class="option-name">Urban Horizon</span>
+                                        <span class="option-desc">Metropolitan penthouse rooftop platform</span>
+                                    </button>
+                                    <button class="option-btn" data-key="geography" data-value="Coastal Cliffside">
+                                        <i class="fa-solid fa-water-ladder"></i>
+                                        <span class="option-name">Coastal Cliffside</span>
+                                        <span class="option-desc">Suspended overlooking deep ocean waves</span>
+                                    </button>
+                                    <button class="option-btn" data-key="geography" data-value="Deep Forest Canopy">
+                                        <i class="fa-solid fa-tree"></i>
+                                        <span class="option-name">Deep Forest Canopy</span>
+                                        <span class="option-desc">Nestled within towering ancient redwoods</span>
+                                    </button>
+                                    <button class="option-btn" data-key="geography" data-value="Arid Desert Oasis">
+                                        <i class="fa-solid fa-sun-plant-wilt"></i>
+                                        <span class="option-name">Arid Desert Oasis</span>
+                                        <span class="option-desc">Anchored on warm sands by thermal springs</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Question 3 -->
+                            <div class="question-card" id="q3">
+                                <div class="q-header">
+                                    <span class="q-num">03</span>
+                                    <h3 class="q-title">Spatial Scale: What is the estimated footprint of the build?</h3>
+                                </div>
+                                <div class="options-grid">
+                                    <button class="option-btn active" data-key="scale" data-value="Boutique Pod">
+                                        <i class="fa-solid fa-cubes"></i>
+                                        <span class="option-name">Boutique Pod</span>
+                                        <span class="option-desc">&lt; 2,000 sq ft minimalist unit</span>
+                                    </button>
+                                    <button class="option-btn" data-key="scale" data-value="Estate Scale">
+                                        <i class="fa-solid fa-cubes-stacked"></i>
+                                        <span class="option-name">Estate Scale</span>
+                                        <span class="option-desc">2,000 - 10,000 sq ft multi-level space</span>
+                                    </button>
+                                    <button class="option-btn" data-key="scale" data-value="Landmark Mega-Structure">
+                                        <i class="fa-solid fa-mountain-city"></i>
+                                        <span class="option-name">Landmark Mega-Structure</span>
+                                        <span class="option-desc">10,000+ sq ft architectural marvel</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phase 2 Questions -->
+                        <div class="phase-group" id="phase-group-2">
+                            <!-- Question 4 -->
+                            <div class="question-card" id="q4">
+                                <div class="q-header">
+                                    <span class="q-num">04</span>
+                                    <h3 class="q-title">Glass Geometry: What form dominates the structural glass?</h3>
+                                </div>
+                                <div class="options-grid">
+                                    <button class="option-btn active" data-key="glassGeometry" data-value="Floor-to-Ceiling">
+                                        <i class="fa-solid fa-border-none"></i>
+                                        <span class="option-name">Seamless Floor-to-Ceiling</span>
+                                        <span class="option-desc">Flat, monolithic crystalline sheets</span>
+                                    </button>
+                                    <button class="option-btn" data-key="glassGeometry" data-value="Curved Shells">
+                                        <i class="fa-solid fa-bezier-curve"></i>
+                                        <span class="option-name">Organic Curved Shells</span>
+                                        <span class="option-desc">Sweeping, fluid double-curved forms</span>
+                                    </button>
+                                    <button class="option-btn" data-key="glassGeometry" data-value="Angular Facets">
+                                        <i class="fa-solid fa-gem"></i>
+                                        <span class="option-name">Angular Geometric Facets</span>
+                                        <span class="option-desc">Crystalline, diamond-cut glass intersections</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Question 5 -->
+                            <div class="question-card" id="q5">
+                                <div class="q-header">
+                                    <span class="q-num">05</span>
+                                    <h3 class="q-title">Photonic Control: How does the glass handle sunlight?</h3>
+                                </div>
+                                <div class="options-grid">
+                                    <button class="option-btn active" data-key="photonicControl" data-value="Dynamic Smart-Glass">
+                                        <i class="fa-solid fa-sliders"></i>
+                                        <span class="option-name">Dynamic Auto-Tinting</span>
+                                        <span class="option-desc">Electronically tints in response to UV glare</span>
+                                    </button>
+                                    <button class="option-btn" data-key="photonicControl" data-value="Mirror Coating">
+                                        <i class="fa-solid fa-eye-slash"></i>
+                                        <span class="option-name">Reflective Mirror Coating</span>
+                                        <span class="option-desc">One-way privacy reflection with metallic sheen</span>
+                                    </button>
+                                    <button class="option-btn" data-key="photonicControl" data-value="Max Transparency">
+                                        <i class="fa-solid fa-ghost"></i>
+                                        <span class="option-name">Maximum Transparency</span>
+                                        <span class="option-desc">Super-clear low-iron glass for infinite vistas</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Question 6 -->
+                            <div class="question-card" id="q6">
+                                <div class="q-header">
+                                    <span class="q-num">06</span>
+                                    <h3 class="q-title">Energy Harvesting: Should glass surfaces actively capture energy?</h3>
+                                </div>
+                                <div class="options-grid">
+                                    <button class="option-btn active" data-key="energyHarvesting" data-value="Transparent Solar">
+                                        <i class="fa-solid fa-solar-panel"></i>
+                                        <span class="option-name">Transparent Solar Cells</span>
+                                        <span class="option-desc">Integrated photovoltaic layers capturing light</span>
+                                    </button>
+                                    <button class="option-btn" data-key="energyHarvesting" data-value="Passive Thermal">
+                                        <i class="fa-solid fa-fire-flame-simple"></i>
+                                        <span class="option-name">Passive Thermal Absorption</span>
+                                        <span class="option-desc">Heat-storing chambers maintaining temperature</span>
+                                    </button>
+                                    <button class="option-btn" data-key="energyHarvesting" data-value="High Insulation">
+                                        <i class="fa-solid fa-temperature-arrow-down"></i>
+                                        <span class="option-name">High-Insulation Glazing</span>
+                                        <span class="option-desc">Argon-filled triple panes maximizing thermal rating</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phase 3 Questions -->
+                        <div class="phase-group" id="phase-group-3">
+                            <!-- Question 7 -->
+                            <div class="question-card" id="q7">
+                                <div class="q-header">
+                                    <span class="q-num">07</span>
+                                    <h3 class="q-title">Flora Density: How prominent is the indoor plant life?</h3>
+                                </div>
+                                <div class="options-grid">
+                                    <button class="option-btn active" data-key="floraDensity" data-value="Minimalist Accents">
+                                        <i class="fa-solid fa-seedling"></i>
+                                        <span class="option-name">Minimalist Accents</span>
+                                        <span class="option-desc">Sleek, statement planters in open corners</span>
+                                    </button>
+                                    <button class="option-btn" data-key="floraDensity" data-value="Vertical Integration">
+                                        <i class="fa-solid fa-leaf"></i>
+                                        <span class="option-name">Vertical Integration</span>
+                                        <span class="option-desc">Multi-story living walls and green partitions</span>
+                                    </button>
+                                    <button class="option-btn" data-key="floraDensity" data-value="Total Immersion">
+                                        <i class="fa-solid fa-tree-deciduous"></i>
+                                        <span class="option-name">Total Immersion</span>
+                                        <span class="option-desc">Indoor micro-forests, moss floors, and central atriums</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Question 8 -->
+                            <div class="question-card" id="q8">
+                                <div class="q-header">
+                                    <span class="q-num">08</span>
+                                    <h3 class="q-title">Hydrological Elements: How should water flow through the space?</h3>
+                                </div>
+                                <div class="options-grid">
+                                    <button class="option-btn active" data-key="hydrological" data-value="Rain Curtains">
+                                        <i class="fa-solid fa-cloud-showers-water"></i>
+                                        <span class="option-name">Kinetic Rain Curtains</span>
+                                        <span class="option-desc">Guided droplets cascading down tension wires</span>
+                                    </button>
+                                    <button class="option-btn" data-key="hydrological" data-value="Reflection Pools">
+                                        <i class="fa-solid fa-compress"></i>
+                                        <span class="option-name">Architectural Reflection Pools</span>
+                                        <span class="option-desc">Still, dark glass pools creating optical symmetry</span>
+                                    </button>
+                                    <button class="option-btn" data-key="hydrological" data-value="Cascading Waterfalls">
+                                        <i class="fa-solid fa-water"></i>
+                                        <span class="option-name">Cascading Waterfalls</span>
+                                        <span class="option-desc">Ambient waterfalls rolling over textured rock walls</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Question 9 -->
+                            <div class="question-card" id="q9">
+                                <div class="q-header">
+                                    <span class="q-num">09</span>
+                                    <h3 class="q-title">Geological Textures: What raw, natural materials anchor the glass?</h3>
+                                </div>
+                                <div class="options-grid">
+                                    <button class="option-btn active" data-key="geology" data-value="Volcanic Rock">
+                                        <i class="fa-solid fa-hill-rockslide"></i>
+                                        <span class="option-name">Rough-Hewn Volcanic Rock</span>
+                                        <span class="option-desc">Chiseled dark basalt providing strong contrast</span>
+                                    </button>
+                                    <button class="option-btn" data-key="geology" data-value="Polished Marble">
+                                        <i class="fa-solid fa-rug"></i>
+                                        <span class="option-name">Smooth Polished Marble</span>
+                                        <span class="option-desc">Vained white marble reflecting pristine elegance</span>
+                                    </button>
+                                    <button class="option-btn" data-key="geology" data-value="Organic Timber">
+                                        <i class="fa-solid fa-cubes-stacked"></i>
+                                        <span class="option-name">Reclaimed Organic Timber</span>
+                                        <span class="option-desc">Weathered teak and cedar supplying warm accents</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phase 4 Questions -->
+                        <div class="phase-group" id="phase-group-4">
+                            <!-- Question 10 -->
+                            <div class="question-card" id="q10">
+                                <div class="q-header">
+                                    <span class="q-num">10</span>
+                                    <h3 class="q-title">Atmospheric Control: How is the climate inside managed?</h3>
+                                </div>
+                                <div class="options-grid">
+                                    <button class="option-btn active" data-key="atmosphere" data-value="Micro-Climate Zones">
+                                        <i class="fa-solid fa-temperature-high"></i>
+                                        <span class="option-name">Micro-Climate Zones</span>
+                                        <span class="option-desc">Sensors adjusting humidity and heat per room</span>
+                                    </button>
+                                    <button class="option-btn" data-key="atmosphere" data-value="Passive Ventilation">
+                                        <i class="fa-solid fa-wind"></i>
+                                        <span class="option-name">Biophilic Passive Ventilation</span>
+                                        <span class="option-desc">Automated louvers using natural thermal drafts</span>
+                                    </button>
+                                    <button class="option-btn" data-key="atmosphere" data-value="HEPA Air">
+                                        <i class="fa-solid fa-fan"></i>
+                                        <span class="option-name">HEPA Pure Air Circulation</span>
+                                        <span class="option-desc">Continuous high-pressure sterile filtration</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Question 11 -->
+                            <div class="question-card" id="q11">
+                                <div class="q-header">
+                                    <span class="q-num">11</span>
+                                    <h3 class="q-title">Chromatic Engineering: How does artificial lighting behave at night?</h3>
+                                </div>
+                                <div class="options-grid">
+                                    <button class="option-btn active" data-key="lighting" data-value="Circadian Rhythm">
+                                        <i class="fa-solid fa-circle-half-stroke"></i>
+                                        <span class="option-name">Circadian Rhythm Tracking</span>
+                                        <span class="option-desc">Warm golds and cooling blues mimicking sunlight</span>
+                                    </button>
+                                    <button class="option-btn" data-key="lighting" data-value="Monochromatic Spotlight">
+                                        <i class="fa-solid fa-lightbulb"></i>
+                                        <span class="option-name">Architectural Spotlights</span>
+                                        <span class="option-desc">Focused white beams highlighting structures</span>
+                                    </button>
+                                    <button class="option-btn" data-key="lighting" data-value="Cyberpunk Accents">
+                                        <i class="fa-solid fa-bolt"></i>
+                                        <span class="option-name">Hidden Neon / Cyberpunk Accents</span>
+                                        <span class="option-desc">Vibrant magenta and cyan glowing edge details</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Question 12 -->
+                            <div class="question-card" id="q12">
+                                <div class="q-header">
+                                    <span class="q-num">12</span>
+                                    <h3 class="q-title">The Core Interface: How does the user interact with the building’s tech?</h3>
+                                </div>
+                                <div class="options-grid">
+                                    <button class="option-btn active" data-key="interface" data-value="Invisible Gesture">
+                                        <i class="fa-solid fa-hands"></i>
+                                        <span class="option-name">Invisible Gesture/Voice</span>
+                                        <span class="option-desc">Lidar hand tracking and spatial microphone arrays</span>
+                                    </button>
+                                    <button class="option-btn" data-key="interface" data-value="Holographic Hub">
+                                        <i class="fa-solid fa-circle-nodes"></i>
+                                        <span class="option-name">Holographic Control Hubs</span>
+                                        <span class="option-desc">Volumetric light arrays hovering above consoles</span>
+                                    </button>
+                                    <button class="option-btn" data-key="interface" data-value="Centralized Mobile">
+                                        <i class="fa-solid fa-tablet-screen-button"></i>
+                                        <span class="option-name">Centralized Mobile/Tablet</span>
+                                        <span class="option-desc">Sleek tactile control panels integrated into walls</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CUSTOM SPECIFICATION BAR & ACTIONS -->
+                    <div class="wizard-footer-controls">
+                        <!-- Custom spec bar requested by user -->
+                        <div class="custom-details-container">
+                            <label for="custom-specs-input" class="custom-label">
+                                <i class="fa-solid fa-signature"></i> Incorporate Custom Architectural Elements
+                            </label>
+                            <div class="custom-input-wrapper">
+                                <i class="fa-solid fa-wand-magic-sparkles input-icon"></i>
+                                <input type="text" id="custom-specs-input" placeholder="e.g. Include a glass helipad on the roof, a submerged fireplace, or a Zen garden..." autocomplete="off">
+                                <button id="add-spec-btn" class="secondary-btn"><i class="fa-solid fa-plus"></i> Add Element</button>
+                            </div>
+                            <div id="custom-specs-tags" class="specs-tags-container">
+                                <!-- Tags will be added here dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Main Wizard Buttons -->
+                        <div class="action-buttons">
+                            <button id="prev-btn" class="nav-btn disabled" disabled>
+                                <i class="fa-solid fa-arrow-left"></i> Previous Phase
+                            </button>
+                            <button id="next-btn" class="nav-btn">
+                                Next Phase <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button id="build-btn" class="build-btn hide">
+                                <span class="glow-effect"></span>
+                                <i class="fa-solid fa-cube"></i> Build Model Structure
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- 3D VISUALIZER SCREEN -->
+        <main id="visualizer-screen" class="screen">
+            <!-- Three.js Canvas Container -->
+            <div id="canvas-container"></div>
+
+            <!-- Visualizer Overlay UI -->
+            <div class="visualizer-hud">
+                <!-- Back Button / Top Bar -->
+                <div class="hud-top">
+                    <button id="configure-back-btn" class="hud-back-btn">
+                        <i class="fa-solid fa-chevron-left"></i> Back to Configurator
+                    </button>
+                    <div class="project-info">
+                        <h2 class="project-title-hud">Saun Prototype #0812</h2>
+                        <p class="project-desc-hud">Dynamic 3D Procedural Structure</p>
+                    </div>
+                </div>
+
+                <!-- 3 Forms Selector (Top Right) -->
+                <div class="hud-forms-selector">
+                    <div class="hud-panel-title"><i class="fa-solid fa-cubes"></i> SELECT MODEL VIEW</div>
+                    <div class="forms-btns">
+                        <button class="form-toggle-btn active" data-form="blueprint">
+                            <i class="fa-solid fa-drafting-compass"></i>
+                            <span>Structural Blueprint</span>
+                        </button>
+                        <button class="form-toggle-btn" data-form="exterior">
+                            <i class="fa-solid fa-building-circle-arrow-right"></i>
+                            <span>Exterior Architecture</span>
+                        </button>
+                        <button class="form-toggle-btn" data-form="interior">
+                            <i class="fa-solid fa-couch"></i>
+                            <span>Interior Space</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Configuration Summary HUD (Left Bottom) -->
+                <div class="hud-summary-panel">
+                    <div class="hud-panel-title"><i class="fa-solid fa-list-check"></i> MODEL SPECIFICATION</div>
+                    <div class="specs-list" id="hud-specs-list">
+                        <!-- Filled dynamically -->
+                    </div>
+                    <div class="specs-custom-section" id="hud-custom-specs-section" style="display: none;">
+                        <div class="hud-panel-subtitle">CUSTOM ENHANCEMENTS</div>
+                        <ul id="hud-custom-specs-list" class="custom-specs-list">
+                            <!-- Filled dynamically -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 3D Scene Controls HUD (Right Bottom) -->
+                <div class="hud-controls-panel">
+                    <div class="hud-panel-title"><i class="fa-solid fa-gamepad"></i> 3D NAVIGATOR</div>
+                    <div class="hud-instructions">
+                        <p><i class="fa-solid fa-mouse-pointer"></i> <strong>Left Click + Drag:</strong> Rotate Orbit</p>
+                        <p><i class="fa-solid fa-arrows-up-down-left-right"></i> <strong>Right Click + Drag:</strong> Pan Scene</p>
+                        <p><i class="fa-solid fa-magnifying-glass"></i> <strong>Scroll Wheel:</strong> Zoom In / Out</p>
+                    </div>
+                    <div class="action-row">
+                        <button id="regen-btn" class="hud-action-btn ripple">
+                            <i class="fa-solid fa-arrows-rotate"></i> Regen Architecture
+                        </button>
+                        <button id="screenshot-btn" class="hud-action-btn ripple">
+                            <i class="fa-solid fa-camera"></i> Capture Design
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blueprint Overlay Overlay / Technical Grid HUD (Blueprint Mode only) -->
+            <div id="blueprint-data-overlay" class="blueprint-overlay">
+                <div class="blueprint-tech-grid">
+                    <div class="grid-line horizontal"></div>
+                    <div class="grid-line vertical"></div>
+                    <div class="tech-box top-left-box">
+                        <p>SYS.LOC: X_COORD = <span id="bp-x">0.00</span> | Y_COORD = <span id="bp-y">0.00</span></p>
+                        <p>VOLTAGE: 380V (PV ACTIVE)</p>
+                    </div>
+                    <div class="tech-box bottom-right-box">
+                        <p>GLASS_FORM: <span id="bp-glass">SEAMLESS</span></p>
+                        <p>BIOPHILIC_FLOW: 87% EFFICIENT</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic build loading screen -->
+            <div id="build-loader" class="loader-overlay hide">
+                <div class="loader-content">
+                    <div class="loader-ring"></div>
+                    <h3 class="loader-title">Saun Architectural Engine</h3>
+                    <p class="loader-status">Synthesizing Structural Blueprints...</p>
+                    <div class="loader-bar">
+                        <div class="loader-progress"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- OrbitControls -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <!-- Application Logic -->
+    <script src="visualizer.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
